@@ -305,8 +305,8 @@ def cal_event_from_group(group: list[dict]):
     event = Event()
     event.add("summary", f"Yalmon - {menu_item}")
     event.add("location", locations_english)
-    event.add("dtstart", start)
-    event.add("dtend", end)
+    event.add("dtstart", start.astimezone(datetime.timezone.utc))
+    event.add("dtend", end.astimezone(datetime.timezone.utc))
     event.add("x-mealtime", mealtime)
 
     return event
