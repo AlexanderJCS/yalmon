@@ -333,7 +333,7 @@ def main():
 
     cal = Calendar()
     cal.add("prodid", "-//Yalmon//Salmon Radar//EN")
-    cal.add("version", "1.0")
+    cal.add("version", "2.0")
     cal.add("name", f"Yalmon - {SEMESTER.title()} {YEAR}")
     cal.add("x-wr-calname", "Yalmon")
     cal.add("x-wr-timezone", "America/New_York")
