@@ -1,4 +1,5 @@
 import pickle
+import uuid
 
 import requests
 import datetime
@@ -308,6 +309,13 @@ def cal_event_from_group(group: list[dict]):
     event.add("dtstart", start.astimezone(datetime.timezone.utc))
     event.add("dtend", end.astimezone(datetime.timezone.utc))
     event.add("x-mealtime", mealtime)
+
+    event.add("uid", str(uuid.uuid5(
+        uuid.NAMESPACE_URL,
+        f"yalmon:{date}:{mealtime}:{menu_item}"
+    )))
+
+    event.add("dtstamp", datetime.datetime.now(datetime.timezone.utc))
 
     return event
 
