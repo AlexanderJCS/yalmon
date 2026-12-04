@@ -256,13 +256,7 @@ def groupby_mealtimes(meals):
 
         start_time, end_time = times
 
-        key = (
-            date,
-            mealtime,
-            combined_meal,
-            start_time,
-            end_time
-        )
+        key = (date, mealtime, combined_meal)
 
         meals_by_mealtimes.setdefault(key, []).append({
             "date": date,
@@ -295,8 +289,8 @@ def cal_event_from_group(group: list[dict]):
     date = group[0]["date"]
     mealtime = group[0]["mealtime"]
     menu_item = group[0]["meal"]
-    start_time = group[0]["start_time"]
-    end_time = group[0]["end_time"]
+    start_time = min(item["start_time"] for item in group)
+    end_time = max(item["end_time"] for item in group)
 
     locations = [
         item["college"].replace("-college", "").replace("-", " ").title()
