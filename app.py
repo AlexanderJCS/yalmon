@@ -48,7 +48,9 @@ def salmon_str():
     return UPCOMING_SALMON_FORMAT.format(
         SALMON_TYPE=upcoming.summary.replace("Yalmon -", ""),
         SALMON_MEALTIME=upcoming["X-MEALTIME"],
-        SALMON_DATE=upcoming.start.strftime("%B %-d, %Y"),
+        SALMON_DATE=upcoming.start.astimezone(
+            ZoneInfo("America/New_York")
+        ).strftime("%B %-d, %Y"),
         SALMON_COLLEGES=upcoming.location
     )
 
