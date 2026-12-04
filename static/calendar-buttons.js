@@ -7,3 +7,8 @@ document.getElementById("gcal-fall-2026")
 
         window.open(url, "_blank");
     });
+
+document.getElementById("download-fall-2026")
+    .addEventListener("click", () => {
+        window.location.href = "/download-2026-fall.ics";
+    });

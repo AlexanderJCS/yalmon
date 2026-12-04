@@ -71,5 +71,16 @@ def calendar_feed():
     )
 
 
+@app.route("/download-2026-fall.ics")
+def calendar_download():
+    return send_from_directory(
+        "ics_data",
+        "2026-fall.ics",
+        mimetype="text/calendar",
+        as_attachment=True,
+        download_name="Yalmon-Fall-2026.ics"
+    )
+
+
 if __name__ == '__main__':
     app.run()
