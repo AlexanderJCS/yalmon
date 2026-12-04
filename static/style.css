@@ -69,6 +69,10 @@ p {
     gap: 16px;
 }
 
+img {
+    width: 100%;
+}
+
 #download-div .material-symbols-outlined {
     font-size: 1em;
     line-height: 1;
