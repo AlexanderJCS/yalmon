@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=arrow_downward,calendar_today" />
+
+    <link rel="stylesheet" href="../static/style.css">
+    <script src="../static/salmonification.js" defer></script>
+    <script src="../static/calendar-buttons.js" defer></script>
+    <script src="../static/even.js" defer></script>
+
+    <title>Yalmon: Yale's Salmon Radar</title>
+</head>
+<body>
+    <h1>Yalmon</h1>
+    <h2>🍣 Yale's Salmon Radar 🍣</h2>
+
+    <br>
+    <div id="download-div">
+        <button id="download-fall-2026">
+            <span class="material-symbols-outlined">arrow_downward</span>
+            Fall 2026 Yalmon .ics
+        </button>
+        <button id="gcal-fall-2026">
+            <span class="material-symbols-outlined">calendar_today</span>
+            Add to Google Calendar
+        </button>
+    </div>
+
+    <br><br>
+    <h3>What is this, <span id="og-even">even?</span></h3>
+    <p>
+        Yalmon provides an .ics file that you can import into your calendar so you'll always know when and where salmon is
+        being served on campus.
+    </p>
+
+    <br>
+    <h3>Next Salmon<span class="even">, Even</span></h3>
+    <p>
+        {{ NEXT_SALMON_STR | safe }}
+    </p>
+
+    <br>
+    <h3>The Salmon Manifesto<span class="even">, Even</span></h3>
+    <p>
+        Look, everybody knows salmon is the best thing on the menu at Yale.
+        Nothing makes a Yalie happier than miso-glazed goodness at Silliman or Herb and Honey Salmon at Hopper.
+        (Okay, maybe not <i>Hopper</i>, but Herb and Honey Salmon definitely hits at Berkeley.)
+    </p>
+    <p>
+        The only bad thing about the salmon at Yale is not knowing <i>where</i> and <i>when</i> it's being served.
+        The lovely folks over at Yale Meals tried to tackle this problem: you can favorite a meal and get notified when
+        it's available, but the problem is that there are so many variations of salmon: Chermoula, Herb and Honey,
+        Teriyaki Glazed, Miso Glazed, and even Tina's Honey Garlic Salmon at Berkeley. (Oh my, my mouth is already watering.)
+        It's easy to miss at least one!
+    </p>
+    <p>
+        I present to you a quick and simple fix to all this madness: <b>Yalmon</b>! Simply download
+        the .ics file and import it into your calendar. Now there's no more guesswork; you know exactly where and when
+        the best food is being served on campus.
+    </p>
+    <p>
+        Bon appétit!
+    </p>
+
+    <h3>Testimonials</h3>
+    <p>
+
+    </p>
+
+    <footer>
+        <p>
+            <a href="https://www.alexcastronovo.com/">Alex Castronovo</a> is a fellow salmon enthusiast.
+        </p>
+        <p>
+            Yalmon is an independent student project and is not affiliated with Yale University.
+        </p>
+    </footer>
+</body>
+</html>

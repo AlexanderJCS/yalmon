@@ -1,0 +1,119 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Baskerville:wght@400;700&display=swap");
+
+:root {
+    --bg-color: #F4F1EA;
+    --text-color: #3D4D39;
+    --light-text-color: #4f614a;
+    --salmon-color: #FA8072;
+    --yale-blue: #00356B;
+}
+
+h1, h2, h3 {
+    font-family: "Libre Baskerville", Georgia, serif;
+    text-align: center;
+    color: var(--yale-blue);
+}
+
+.salmon {
+    color: var(--salmon-color);
+    font-weight: 600;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: "Inter", sans-serif;
+}
+
+button {
+    font-family: inherit;
+    padding: 12px;
+    width: 250px;
+    background: transparent;
+    border: 1px solid var(--yale-blue);
+    border-radius: 8px;
+    color: var(--yale-blue);
+    cursor: pointer;
+}
+
+#og-even {
+    cursor: pointer;
+}
+
+.even {
+    display: none;
+}
+
+body.show-even .even {
+    display: inline;
+}
+
+#og-even {
+    cursor: pointer;
+}
+
+button:hover {
+    background: var(--yale-blue);
+    color: var(--bg-color);
+}
+
+p {
+    max-width: 65ch;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#download-div {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+#download-div .material-symbols-outlined {
+    font-size: 1em;
+    line-height: 1;
+    font-weight: 300;
+    transform: translateY(10%);
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
+}
+footer {
+    max-width: 65ch;
+    margin: 48px auto 0;
+    padding: 20px 16px;
+    border-top: 1px solid var(--yale-blue);
+    font-size: 0.8rem;
+    color: #666;
+}
+
+footer p {
+    text-align: center;
+    margin: 8px 0;
+}
+
+footer a {
+    color: var(--yale-blue);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.colleges {
+    color: var(--light-text-color);
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    #download-div {
+        flex-direction: column;
+        align-items: center;
+    }
+}
