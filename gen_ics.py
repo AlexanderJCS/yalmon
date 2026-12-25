@@ -1,3 +1,4 @@
+import argparse
 import pickle
 import uuid
 
@@ -177,7 +178,7 @@ def upcoming_weeks(n_weeks: int):
     return days
 
 
-def upcoming_meals(n_weeks: int, cache_path=Path("./cache")):
+def upcoming_meals(n_weeks: int, cache_path=Path("./cache"), nocache: bool = False):
     cache_file = cache_path / f"yalmon.pickle"
 
     if cache_path.is_dir() and cache_file.is_file():
@@ -190,9 +191,10 @@ def upcoming_meals(n_weeks: int, cache_path=Path("./cache")):
     for week in tqdm(weeks):
         meals.extend(week_meals(week))
 
-    cache_path.mkdir(parents=True, exist_ok=True)
-    with open(cache_file, "wb") as f:
-        pickle.dump(meals, f)
+    if not nocache:
+        cache_path.mkdir(parents=True, exist_ok=True)
+        with open(cache_file, "wb") as f:
+            pickle.dump(meals, f)
 
     return meals
 
@@ -305,7 +307,15 @@ def add_brunch(meals: list[dict]) -> None:
 
 
 def main():
-    meals = upcoming_meals(LOOKAHEAD_WEEKS)
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--nocache",
+        action="store_true",
+        help="Disable reading and writing the meal cache."
+    )
+    args = parser.parse_args()
+
+    meals = upcoming_meals(LOOKAHEAD_WEEKS, nocache=args.nocache)
     add_brunch(meals)
 
     salmon_only = filter_salmon(meals)
