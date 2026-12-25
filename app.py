@@ -80,7 +80,7 @@ def calendar_download():
         "2026-fall.ics",
         mimetype="text/calendar",
         as_attachment=True,
-        download_name="Yalmon-Fall-2026.ics"
+        download_name="Yalmon-.ics"
     )
 
 

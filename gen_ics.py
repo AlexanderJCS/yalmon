@@ -10,31 +10,7 @@ from icalendar import Calendar, Event
 
 endpoint = "https://yalehospitality.api.nutrislice.com/menu/api/weeks/school/{college}/menu-type/{meal}/{year}/{month}/{day}/?format=json"
 
-SEMESTER = "fall"
-YEAR = 2026
-
-SEMESTER_RANGES = {
-    "fall": {
-        "start": {
-            "month": 8,
-            "day": 1
-        },
-        "end": {
-            "month": 12,
-            "day": 25
-        }
-    },
-    "spring": {
-        "start": {
-            "month": 1,
-            "day": 1
-        },
-        "end": {
-            "month": 6,
-            "day": 1
-        }
-    }
-}
+LOOKAHEAD_WEEKS = 16  # approx 4 months lookahead
 
 COLLEGES = [
     "benjamin-franklin-college",
@@ -191,28 +167,25 @@ def is_weekend(date):
     return date.weekday() >= 5
 
 
-def weeks_in_semester(year: int, semester_range: dict):
-    start = datetime.date(year=year, month=semester_range["start"]["month"], day=semester_range["start"]["day"])
-    end = datetime.date(year=year, month=semester_range["end"]["month"], day=semester_range["end"]["day"])
+def upcoming_weeks(n_weeks: int):
+    days = []
+    today = datetime.date.today()
 
-    semester_week_dates = []
+    for week in range(n_weeks + 1):
+        days.append(today + datetime.timedelta(weeks=week))
 
-    while start <= end:
-        semester_week_dates.append(start)
-        start += datetime.timedelta(days=7)
-
-    return semester_week_dates
+    return days
 
 
-def semester_meals(year: int, semester_code: str, cache_path=Path("./cache")):
-    cache_file = cache_path / f"{year}_{semester_code}.pickle"
+def upcoming_meals(n_weeks: int, cache_path=Path("./cache")):
+    cache_file = cache_path / f"yalmon.pickle"
 
     if cache_path.is_dir() and cache_file.is_file():
         with open(cache_file, "rb") as f:
             return pickle.load(f)
 
     meals = []
-    weeks = weeks_in_semester(year, SEMESTER_RANGES[semester_code])
+    weeks = upcoming_weeks(n_weeks)
 
     for week in tqdm(weeks):
         meals.extend(week_meals(week))
@@ -332,7 +305,7 @@ def add_brunch(meals: list[dict]) -> None:
 
 
 def main():
-    meals = semester_meals(YEAR, SEMESTER)
+    meals = upcoming_meals(LOOKAHEAD_WEEKS)
     add_brunch(meals)
 
     salmon_only = filter_salmon(meals)
@@ -342,14 +315,14 @@ def main():
     cal = Calendar()
     cal.add("prodid", "-//Yalmon//Salmon Radar//EN")
     cal.add("version", "2.0")
-    cal.add("name", f"Yalmon - {SEMESTER.title()} {YEAR}")
+    cal.add("name", f"Yalmon")
     cal.add("x-wr-calname", "Yalmon")
     cal.add("x-wr-timezone", "America/New_York")
 
     for group in grouped.values():
         cal.add_component(cal_event_from_group(group))
 
-    with open(f"ics_data/{YEAR}-{SEMESTER}.ics", "wb") as f:
+    with open(f"ics_data/yalmon.ics", "wb") as f:
         f.write(cal.to_ical())
 
 

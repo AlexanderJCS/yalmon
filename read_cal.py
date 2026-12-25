@@ -1,6 +1,6 @@
 from icalendar import Calendar
 
-PATH = "ics_data/2026-fall.ics"
+PATH = "ics_data/yalmon.ics"
 
 
 def main():

@@ -1,14 +1,23 @@
-document.getElementById("gcal-fall-2026")
-    .addEventListener("click", () => {
-        const feed = `webcal://${window.location.host}/calendar-2026-fall.ics`;
+function setupCalendar(name) {
+    const path = `/ics_data/${name}.ics`;
 
-        const url = "https://calendar.google.com/calendar/render?cid="
-            + encodeURIComponent(feed);
+    document.getElementById(`gcal-${name}`)
+        ?.addEventListener("click", () => {
+            const feed = `webcal://${window.location.host}${path}`;
 
-        window.open(url, "_blank");
-    });
+            const url = "https://calendar.google.com/calendar/render?cid="
+                + encodeURIComponent(feed);
 
-document.getElementById("download-fall-2026")
-    .addEventListener("click", () => {
-        window.location.href = "/download-2026-fall.ics";
-    });
+            window.open(url, "_blank");
+        });
+
+    document.getElementById(`download-${name}`)
+        ?.addEventListener("click", () => {
+            const a = document.createElement("a");
+            a.href = path;
+            a.download = `${name}.ics`;
+            a.click();
+        });
+}
+
+setupCalendar("yalmon");
