@@ -181,7 +181,7 @@ def upcoming_weeks(n_weeks: int):
 def upcoming_meals(n_weeks: int, cache_path=Path("./cache"), nocache: bool = False):
     cache_file = cache_path / f"yalmon.pickle"
 
-    if cache_path.is_dir() and cache_file.is_file():
+    if not nocache and cache_path.is_dir() and cache_file.is_file():
         with open(cache_file, "rb") as f:
             return pickle.load(f)
 
