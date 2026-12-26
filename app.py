@@ -63,24 +63,12 @@ def index():
     )
 
 
-@app.route("/calendar-2026-fall.ics")
-def calendar_feed():
+@app.route("/ics_data/<filename>")
+def serve_calendar(filename):
     return send_from_directory(
-        "ics_data",
-        "2026-fall.ics",
-        mimetype="text/calendar",
-        as_attachment=False
-    )
-
-
-@app.route("/download-2026-fall.ics")
-def calendar_download():
-    return send_from_directory(
-        "ics_data",
-        "2026-fall.ics",
-        mimetype="text/calendar",
-        as_attachment=True,
-        download_name="Yalmon-.ics"
+        Path(app.root_path) / "ics_data",
+        filename,
+        mimetype="text/calendar"
     )
 
 
