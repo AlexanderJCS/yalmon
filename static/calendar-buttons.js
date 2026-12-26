@@ -6,7 +6,7 @@ function setupCalendar(name) {
             const feed = `webcal://${window.location.host}${path}`;
 
             const url = "https://calendar.google.com/calendar/render?cid="
-                + encodeURIComponent(feed) + "?v=2";
+                + encodeURIComponent(feed);
 
             window.open(url, "_blank");
         });
